@@ -1,0 +1,50 @@
+package com.dj;
+
+public class QuickSort {
+    static int partition(int[] arr,int low,int high)
+    {
+        int pivot = arr[high];
+        int i = low -1;
+
+        for(int j = low; j<high; j++)
+        {
+            if(arr[j] < pivot)
+            {
+                i++;
+
+                int temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+        i++;
+        int temp = arr[i];
+        arr[i] = pivot;
+        arr[high] = temp;
+
+        return i;
+    }
+    static void quickS(int[] arr, int low, int high)
+    {
+        if(low<high)
+        {
+            int pivotIndex = partition(arr,low,high);
+            quickS(arr, low, pivotIndex-1);
+            quickS(arr,pivotIndex+1, high);
+        }
+    }
+
+    public static void main(String[] Args)
+    {
+        int[] arr = {6,3,9,5,2,8};
+        int n = arr.length;
+
+        quickS(arr,0, n-1);
+
+        for(int i =0;i<n; i++)
+        {
+            System.out.println(arr[i]+ " ");
+        }
+        System.out.println();
+    }
+}
